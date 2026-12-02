@@ -38,7 +38,7 @@ const dist = (cur, next) => {
 function rearrange(input) {
     let output = "", curLoc = 'r';
     let buckets = buildBuckets(input);
-    for (let i = 0; i < input.length; i++) {
+    while (buckets.size > 0) {
         let best = '', bestDist = -1;   
         buckets.forEach((value, key) => {
             let d = dist(curLoc, key);
