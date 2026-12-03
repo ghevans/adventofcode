@@ -33,13 +33,10 @@ function part2(input) {
         for (let y = tree[0]; y < grid.length; y++) {
             for (let x = tree[1]+1; x < grid[0].length; x++) {
                 if (grid[y][x] === '#') {
-                    let tree3x = x - (y - tree[0]);
-                    let tree3y = y + (x - tree[1]);
+                    let xRot = y - tree[0], yRot = x - tree[1];
 
-                    let tree4x = tree[1] - (y - tree[0]);
-                    let tree4y = tree[0] + (x - tree[1]);
-
-                    if (grid?.[tree3y]?.[tree3x] === '#' && grid?.[tree4y]?.[tree4x] === '#') {
+                    if (grid?.[y + yRot]?.[x - xRot] === '#' && 
+                        grid?.[tree[0] + yRot]?.[tree[1] - xRot] === '#') {
                         squares++;
                     }
                 }
