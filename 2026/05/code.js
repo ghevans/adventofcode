@@ -2,9 +2,6 @@ const _ = require('lodash');
 const {input, testInput} = require('./input');
 const helper = require('../../helpers');
 
-
-
-
 const pressTwoSequence = (first, second) => pressButton(second,pressButton(first,0));
 const pressThreeSequence = (first, second, third) => pressButton(third,pressButton(second,pressButton(first,0)));
 
