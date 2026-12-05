@@ -3,28 +3,7 @@ const {input, testInput} = require('./input');
 const helper = require('../../helpers');
 
 
-function part1(input) {
-    const buttons = buildMicrowave(input);
-    
-    let possibleVals = new Set();
-    for (let i = 0; i < buttons.length; i++) {
-        let first = buttons[i];
-        for (let j = 0; j < buttons.length; j++) {
-            let second = buttons[j];
-            for (let k = 0; k < buttons.length; k++) {
-                let third = buttons[k];
-                let outcome = pressThreeSequence(first, second, third); 
-                possibleVals.add(outcome);
-            }
-            let outcome = pressTwoSequence(first, second);
-            possibleVals.add(outcome);
-        }
-        let outcome = pressButton(first, 0);
-        possibleVals.add(outcome);
-    }
-    
-    return [...possibleVals].reduce((a,b) => a+b);
-}
+
 
 const pressTwoSequence = (first, second) => pressButton(second,pressButton(first,0));
 const pressThreeSequence = (first, second, third) => pressButton(third,pressButton(second,pressButton(first,0)));
@@ -72,12 +51,56 @@ function buildMicrowave(buttonList) {
     return buttons;
 }
 
+function part1(input) {
+    const buttons = buildMicrowave(input);
+    
+    let possibleVals = new Set();
+    for (let i = 0; i < buttons.length; i++) {
+        let first = buttons[i];
+        for (let j = 0; j < buttons.length; j++) {
+            let second = buttons[j];
+            for (let k = 0; k < buttons.length; k++) {
+                let third = buttons[k];
+                let outcome = pressThreeSequence(first, second, third); 
+                possibleVals.add(outcome);
+            }
+            let outcome = pressTwoSequence(first, second);
+            possibleVals.add(outcome);
+        }
+        let outcome = pressButton(first, 0);
+        possibleVals.add(outcome);
+    }
+
+    return [...possibleVals].reduce((a,b) => a+b);
+}
+
 function part2(input) {
-    return "tbd";
+    const buttons = buildMicrowave(input);
+    
+    let possibleVals = new Set();
+    let queue = [0];
+    // while we have something to eval, loop
+    // grab one off of the queue
+    // apply a button press for all buttons 
+    //      check if the number would go beyond 4 digits, if not, put in possible values and push to queue
+    while (queue.length > 0) {
+        let curVal = queue.shift();
+        for (button of buttons) {
+            let nextVal = pressButton(button, curVal);
+            if (nextVal <= 9999) {
+                if (!possibleVals.has(nextVal)) {
+                    queue.push(nextVal);
+                    possibleVals.add(nextVal);
+                }
+            }
+        }
+    }
+
+    return [...possibleVals].reduce((a,b) => a+b);
 }
 
 console.log("Part 1 - " + part1(input));
-// console.log("Part 2 - " + part2(testInput));
+console.log("Part 2 - " + part2(input));
 
 
 // console.log(pressButton(['add',3], 0));
